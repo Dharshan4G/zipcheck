@@ -1,0 +1,35 @@
+name: build
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tests (native)
+        run: make test
+      - name: Tests with AddressSanitizer and UBSan
+        run: |
+          gcc -std=c11 -O1 -g -fsanitize=address,undefined -fno-omit-frame-pointer -Iengine \
+            tests/test_zipcheck.c engine/zc_core.c engine/zc_pe.c engine/zc_explain.c \
+            engine/zc_defender.c engine/zc_inflate.c engine/zc_sha256.c -o build/zipcheck-tests-asan -lm
+          build/zipcheck-tests-asan tests/dataset
+
+  windows:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install mingw-w64
+        run: sudo apt-get update && sudo apt-get install -y gcc-mingw-w64-x86-64
+      - name: Cross-compile and pack
+        run: make release
+      - uses: actions/upload-artifact@v4
+        with:
+          name: zipcheck-windows-x64
+          path: dist/*.zip

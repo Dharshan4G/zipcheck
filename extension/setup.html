@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Set up Zip Checker</title>
+  <link rel="stylesheet" href="popup.css">
+  <link rel="stylesheet" href="setup.css">
+</head>
+<body class="page">
+  <header class="hero">
+    <img src="icons/icon128.png" alt="" width="64" height="64">
+    <div>
+      <h1>Set up Zip Checker</h1>
+      <p class="muted">The extension needs a small helper program on your PC to look inside zips and programs. It takes one minute.</p>
+    </div>
+  </header>
+
+  <section class="panel" id="status-panel">
+    <h2>Helper status</h2>
+    <p id="status" class="status">Checking…</p>
+    <button id="btn-test" class="btn">Test again</button>
+  </section>
+
+  <section class="panel">
+    <h2>Install the helper (Windows)</h2>
+    <ol>
+      <li>Open the <code>native-host</code> folder from the Zip Checker download (next to the <code>extension</code> folder you loaded).</li>
+      <li>Double-click <code>install.bat</code>. It copies the helper to <code>%LOCALAPPDATA%\ZipChecker</code> and registers it with Chrome and Edge for your user only. No administrator rights needed.</li>
+      <li>Come back here and click <b>Test again</b>. If it still says not installed, restart Chrome.</li>
+    </ol>
+    <p class="muted small">This extension's ID is <code id="ext-id"></code>. The installer already allows it. If you changed the extension's <code>key</code>, run <code>install.bat <span id="ext-id2"></span></code> instead.</p>
+  </section>
+
+  <section class="panel">
+    <h2>What it does</h2>
+    <ul>
+      <li>When a zip, program, script, disk image or other file finishes downloading, the helper checks it on your PC. Nothing is uploaded.</li>
+      <li>Zips are read in memory with size limits; nothing is extracted or run. Other files are checked by name, real type and signature.</li>
+      <li>The verdict shows on the toolbar badge and in a notification. Dangerous files can be quarantined to <code>%USERPROFILE%\zip-quarantine</code>.</li>
+      <li>Zip Checker never opens a downloaded file. For extra safety, turn off "Open … files automatically" in <code>chrome://settings/downloads</code>.</li>
+    </ul>
+  </section>
+  <script src="setup.js"></script>
+</body>
+</html>

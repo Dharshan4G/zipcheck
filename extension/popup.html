@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Zip Checker</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header class="top">
+    <img src="icons/icon48.png" alt="" class="logo">
+    <div class="brand">
+      <h1>Zip Checker</h1>
+      <p id="host-status" class="host">Checking helper…</p>
+    </div>
+    <button id="btn-settings" class="icon-btn" title="Settings" aria-label="Settings" aria-expanded="false">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M19.4 13a7.6 7.6 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7.5 7.5 0 0 0-1.7-1L15 3.3h-4l-.4 2.6a7.5 7.5 0 0 0-1.7 1l-2.5-1-2 3.5L6.6 11a7.6 7.6 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1a7.5 7.5 0 0 0 1.7 1l.4 2.6h4l.4-2.6a7.5 7.5 0 0 0 1.7-1l2.5 1 2-3.5zM12 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z"/></svg>
+    </button>
+  </header>
+
+  <section id="setup-banner" class="banner" hidden>
+    <strong>The helper is not installed.</strong>
+    Downloads are only checked by name. <a href="setup.html" target="_blank">Set it up</a> to look inside zips and programs.
+  </section>
+
+  <section id="settings" class="settings" hidden>
+    <label class="row"><input type="checkbox" id="set-scanAll"> Check every download, not only zips and programs</label>
+    <label class="row indent">Skip other files larger than <input type="number" id="set-maxSizeMB" min="1" max="100000" step="1"> MB</label>
+    <label class="row"><input type="checkbox" id="set-notifySuspicious"> Notify me about suspicious downloads</label>
+    <label class="row"><input type="checkbox" id="set-notifyClean"> Notify me about clean downloads too</label>
+    <p class="muted small">Dangerous downloads always notify. Zip Checker never opens a downloaded file.</p>
+    <div class="row-btns">
+      <a href="setup.html" target="_blank" class="link">Helper setup</a>
+      <button id="btn-clear" class="btn ghost small">Clear history</button>
+    </div>
+  </section>
+
+  <main id="list" class="list" aria-live="polite"></main>
+
+  <section class="recent">
+    <button id="btn-recent" class="btn ghost full" aria-expanded="false">Check an earlier download…</button>
+    <div id="recent-list" class="recent-list" hidden></div>
+  </section>
+
+  <template id="tpl-card">
+    <article class="card">
+      <div class="card-head">
+        <span class="pill"></span>
+        <div class="title">
+          <div class="name"></div>
+          <div class="meta muted small"></div>
+        </div>
+        <button class="icon-btn forget" title="Remove from list" aria-label="Remove from list">×</button>
+      </div>
+      <div class="note small"></div>
+      <ul class="findings"></ul>
+      <button class="more link small" hidden></button>
+      <div class="details small" hidden></div>
+      <div class="actions"></div>
+    </article>
+  </template>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

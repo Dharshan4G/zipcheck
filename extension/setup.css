@@ -1,0 +1,10 @@
+body.page { width: auto; max-width: 760px; max-height: none; margin: 32px auto; padding: 0 20px; font-size: 14px; }
+.hero { display: flex; gap: 18px; align-items: center; margin-bottom: 18px; }
+.hero h1 { font-size: 24px; margin: 0 0 4px; }
+.panel { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 14px 18px; margin-bottom: 14px; }
+.panel h2 { font-size: 15px; margin: 0 0 8px; }
+.panel li { margin: 5px 0; }
+code { font-family: ui-monospace, Consolas, monospace; font-size: 12.5px; background: var(--grey-bg); padding: 1px 5px; border-radius: 4px; }
+.status { font-weight: 600; }
+.status.ok { color: var(--clean); }
+.status.bad { color: var(--mal); }

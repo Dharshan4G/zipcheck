@@ -1,0 +1,18 @@
+{
+  "manifest_version": 3,
+  "name": "Zip Checker - download guard",
+  "short_name": "Zip Checker",
+  "version": "2.2.0",
+  "description": "Checks every zip, program and other risky file you download with the local zipcheck engine, and warns you before you open it.",
+  "minimum_chrome_version": "116",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAk2/vy2YnLKoQM7ORjBVNYCfi9KSVUtyeUvyaWY5MOPQ7XGRCLmwArWml6MxkqONmA62CEv/pJBokKoU6l07aHIpL44cbzWsRGQ5A+9UDdQFCyNTsoPsChWCnF6/F3TL86vH+wLjPIapnIUyzr/UyWSmelvuEMjrohIWw1GgeAC0Ry4Zd84ZwVlzm6bN/saI1cDGQQH03YjfvoPzZwsdZwL7EQBIn/f6NC12TBlOjtjOmcb/piQSCyAuduEeTpyNP3jrngSrVawwl8SZ4G4AART/gLdx7rHjHzZExVOBTmN8x/Dz1OL2zkUchBqutIbiMfOZDK1eL1TQmfocYv3QIJwIDAQAB",
+  "permissions": ["downloads", "nativeMessaging", "notifications", "storage"],
+  "background": { "service_worker": "background.js", "type": "module" },
+  "action": {
+    "default_title": "Zip Checker",
+    "default_popup": "popup.html",
+    "default_icon": { "16": "icons/icon16.png", "32": "icons/icon32.png", "48": "icons/icon48.png", "128": "icons/icon128.png" }
+  },
+  "icons": { "16": "icons/icon16.png", "32": "icons/icon32.png", "48": "icons/icon48.png", "128": "icons/icon128.png" },
+  "content_security_policy": { "extension_pages": "script-src 'self'; object-src 'none'; base-uri 'none'" }
+}
